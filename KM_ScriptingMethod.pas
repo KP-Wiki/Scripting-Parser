@@ -364,7 +364,7 @@ begin
 
     // Keep going until we encounter 2 EOLs (next method)
     Inc(idx);
-  until lineTextThis + lineTextPrev = '';
+  until (lineTextThis + lineTextPrev = '') or (idx >= aSourceCode.Count);
 
   // There are quite a few methods without warnings in them
   //if (fStatus = msOk) and (fParameters.Count > 0) and (logCount = 0) then
