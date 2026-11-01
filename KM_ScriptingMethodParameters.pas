@@ -152,7 +152,7 @@ begin
   var sa := SplitString(args, ' ');
 
   // Assemble the "[array] + [of] + [something]"
-  // Do it first, cos we can have [array of const]
+  // Do it first, because we can have [array of const]
   for var I := High(sa) downto 0 do
     if SameText(sa[I], 'array') then
     begin

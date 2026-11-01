@@ -104,10 +104,10 @@ end;
 procedure TKMDocumenterScripting.LintMessages(aPaths: TKMScriptingPathSet);
 begin
   fMethods[paActions].LintLogMessages(aPaths[paActions].SourceInput);
-  // Events dont have log messages
+  // Events don't have log messages
   fMethods[paStates].LintLogMessages(aPaths[paStates].SourceInput);
   fMethods[paUtils].LintLogMessages(aPaths[paUtils].SourceInput);
-  // Utils dont have log messages
+  // Utils don't have log messages
 end;
 
 

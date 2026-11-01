@@ -86,7 +86,7 @@ begin
 end;
 
 
-// Figure out types type for PascalScript
+// Figure out the types type for PascalScript
 function TryEventTypeToTyp(const aType: string): string;
 var
   I: Integer;

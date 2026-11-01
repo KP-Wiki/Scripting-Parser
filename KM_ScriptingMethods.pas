@@ -272,7 +272,7 @@ var
   sl: TStringList;
   exportPath: string;
 begin
-  // Without template we cant generate output
+  // Without template we can't generate output
   if aTemplateFile = '' then Exit;
 
   LoadFromFile(aSourceFile);

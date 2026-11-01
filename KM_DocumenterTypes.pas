@@ -32,7 +32,7 @@ const
     Name: string;         // Name of the area. Used in the logs and for reference md-s in this repo
     CheckTag: string;     // Tag used for the Check region
     RegTag: string;       // Tag used for the Register region
-    NeedsReturn: Boolean; // Wherever wiki needs return type column for this area (Actions, States, Utils)
+    NeedsReturn: Boolean; // Whether wiki needs return type column for this area (Actions, States, Utils)
   end = (
     (Name: 'Actions'; CheckTag: '//*Area-Actions-Check*//'; RegTag:'//*Area-Actions-Reg*//'; NeedsReturn: True),
     (Name: 'Events';  CheckTag: '//*Area-Events-Check*//';  RegTag:'//*Area-Events-Reg*//';  NeedsReturn: False),

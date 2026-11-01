@@ -316,7 +316,7 @@ begin
         if (I > 0) and (fList[I].SortPriority <> fList[I-1].SortPriority) then
         begin
           sl.Insert(lineFrom, '');
-          sl.Insert(lineFrom + 1, DupeString(' ', padLevel) + Format('// Level %d types depend on preceeding types of level %d', [fList[I].SortPriority, fList[I].SortPriority - 1]));
+          sl.Insert(lineFrom + 1, DupeString(' ', padLevel) + Format('// Level %d types depend on preceding types of level %d', [fList[I].SortPriority, fList[I].SortPriority - 1]));
         end;
       end;
     end;
@@ -335,7 +335,7 @@ var
   sl: TStringList;
   exportPath: string;
 begin
-  // Without template we cant generate output
+  // Without template we can't generate output
   if aTemplateFile = '' then Exit;
 
   LoadFromFile(aSourceFile);

@@ -180,7 +180,7 @@ end;
 
 procedure TKMModdingTypes.GenerateWiki(const aSourceFile, aTemplateFile, aOutputFile: string);
 begin
-  // Without template we cant generate output
+  // Without template we can't generate output
   if aTemplateFile = '' then Exit;
 
   LoadFromFile(aSourceFile);

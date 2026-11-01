@@ -193,7 +193,7 @@ procedure TfmScriptingParser.btnGenerateXMLClick(Sender: TObject);
 begin
   meLog.Clear;
 
-  // It is more KISS to create and use instance for the job
+  // It is more KISS to create and use an instance for the job
   var documenterScripting := TKMDocumenterScripting.Create(fParsingGame, DoLog);
   documenterScripting.GenerateXML(fDocumenterPaths.Scripting);
   documenterScripting.Free;
@@ -204,7 +204,7 @@ procedure TfmScriptingParser.btnModdingGenerateWikiClick(Sender: TObject);
 begin
   meLog.Clear;
 
-  // It is more KISS to create and use instance for the job
+  // It is more KISS to create and use an instance for the job
   var documenterModding := TKMDocumenterModding.Create(fParsingGame, DoLog);
   documenterModding.GenerateWiki(fDocumenterPaths.Modding);
   documenterModding.Free;

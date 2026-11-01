@@ -117,7 +117,7 @@ begin
       if StartsStr(DOC_TAG_RESULT, srcLine) then
         fResultDesc := Trim(RightStrAfter(srcLine, ':'))
       else
-        // Do not trim, we want to preseve the padding (especially in <pre> sections)
+        // Do not trim, we want to preserve the padding (especially in <pre> sections)
         details.Add(RightStrAfter(srcLine, DOC_TAG + ' '));
 
       Inc(I);
