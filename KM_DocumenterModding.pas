@@ -56,10 +56,14 @@ end;
 
 procedure TKMDocumenterModding.GenerateWiki(aPaths: TKMDocumenterPathSet);
 begin
+  fOnLog('Generating type wiki:');
+
   fModdingTypes.GenerateWiki(aPaths.SourceInput, aPaths.WikiTemplate, aPaths.WikiOutput);
 
   if DBG_COPY_FOR_REFERENCE then
     CopyForReference(aPaths.WikiOutput);
+
+  fOnLog('.');
 end;
 
 

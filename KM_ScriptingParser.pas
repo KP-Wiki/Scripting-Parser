@@ -85,35 +85,51 @@ begin
   // Now, some functions in Actions expect string arrays. Problem is that they must be declared as TKMStringArray to accept both TKMStringArray and "array of"
   //todo -cThink: Hence we need to add such a check in here. KP arrays need to be declared as TKMStringArray (Integer/Single/etc)
 
+  fOnLog('Generating scripting code:');
+
   for var I := Low(TKMScriptingArea) to High(TKMScriptingArea) do
     fMethods[I].GenerateCode(aPaths[I].SourceInput, aPaths[I].SourceOutput1, aPaths[I].SourceOutput2);
+
+  fOnLog('.');
 end;
 
 
 procedure TKMDocumenterScripting.GenerateWiki(aPaths: TKMScriptingPathSet);
 begin
+  fOnLog('Generating scripting wiki:');
+
   for var I := Low(TKMScriptingArea) to High(TKMScriptingArea) do
     fMethods[I].GenerateWiki(aPaths[I].SourceInput, aPaths[I].WikiTemplate, aPaths[I].WikiOutput);
 
   if DBG_COPY_FOR_REFERENCE then
     for var I := Low(TKMScriptingArea) to High(TKMScriptingArea) do
       CopyForReference(aPaths[I].WikiOutput, I);
+
+  fOnLog('.');
 end;
 
 
 procedure TKMDocumenterScripting.LintMessages(aPaths: TKMScriptingPathSet);
 begin
+  fOnLog('Linting scripting messages:');
+
   fMethods[paActions].LintLogMessages(aPaths[paActions].SourceInput);
   // Events don't have log messages
   fMethods[paStates].LintLogMessages(aPaths[paStates].SourceInput);
   fMethods[paUtils].LintLogMessages(aPaths[paUtils].SourceInput);
   // Utils don't have log messages
+
+  fOnLog('.');
 end;
 
 
 procedure TKMDocumenterScripting.GenerateXML(aPaths: TKMScriptingPathSet);
 begin
+  fOnLog('Generating scripting XML:');
+
   //todo -cThink: GenerateXML for ScriptingEditor
+
+  fOnLog('.');
 end;
 
 

@@ -67,13 +67,14 @@ type
     procedure btnScriptingLintMessagesClick(Sender: TObject);
     procedure btnModdingGenerateWikiClick(Sender: TObject);
   private
+    fIsConsole: Boolean;
     fParsingGame: TKMParsingGame;
     fSettingsPath: string;
     fDocumenterPaths: TKMDocumenterPaths;
     fUpdating: Boolean;
     procedure LoadSettings;
     procedure SaveSettings;
-    procedure DoLog(aMsg: string);
+    procedure HandleLog(aMsg: string);
   end;
 
 
@@ -89,7 +90,45 @@ uses
 procedure TfmScriptingParser.FormCreate(Sender: TObject);
 begin
   fDocumenterPaths := TKMDocumenterPaths.Create;
+
+  if ParamCount > 0 then
+  begin
+    fIsConsole := True;
+
+    try
+      if ParamStr(1) = 'kmr' then
+        fParsingGame := pgKaMRemake
+      else if ParamStr(1) = 'kp' then
+        fParsingGame := pgKnightsProvince
+      else
+        raise Exception.CreateFmt('Unknown game "%s"', [ParamStr(1)]);
+
+      if SameText(ExtractFileExt(ParamStr(2)), '.ini') and FileExists(ParamStr(2)) then
+        fSettingsPath := ExpandFileName(ParamStr(2))
+      else
+        raise Exception.CreateFmt('Bad or missing settings file "%s"', [ParamStr(2)]);
+
+      LoadSettings;
+
+      btnGenerateWiki.Click;
+      btnGenerateCode.Click;
+      btnScriptingLintMessages.Click;
+      btnModdingGenerateWiki.Click;
+
+      Writeln('ALL DONE');
+    except
+      on E: Exception do
+      begin
+        Writeln('NOT DONE - ' + E.Message);
+        Halt;
+      end;
+    end;
+
+    Halt;
+  end;
+
   btnKromKP.Click;
+
   //btnModdingGenerateWiki.Click;
   //Halt;
 end;
@@ -101,9 +140,12 @@ begin
 end;
 
 
-procedure TfmScriptingParser.DoLog(aMsg: string);
+procedure TfmScriptingParser.HandleLog(aMsg: string);
 begin
-  meLog.Lines.Append(aMsg);
+  if fIsConsole then
+    Writeln(aMsg)
+  else
+    meLog.Lines.Append(aMsg);
 end;
 
 
@@ -152,12 +194,8 @@ end;
 
 procedure TfmScriptingParser.btnScriptingLintMessagesClick(Sender: TObject);
 begin
-  meLog.Clear;
-  DoLog('Linting messages for ' + GAME_INFO[fParsingGame].Name + ':');
-  DoLog(DupeString('-', 50));
-
   // It is more KISS to create and use one instance for one job
-  var documenterScripting := TKMDocumenterScripting.Create(fParsingGame, DoLog);
+  var documenterScripting := TKMDocumenterScripting.Create(fParsingGame, HandleLog);
   documenterScripting.LintMessages(fDocumenterPaths.Scripting);
   documenterScripting.Free;
 end;
@@ -165,12 +203,8 @@ end;
 
 procedure TfmScriptingParser.btnGenerateCodeClick(Sender: TObject);
 begin
-  meLog.Clear;
-  DoLog('Generating code for ' + GAME_INFO[fParsingGame].Name + ':');
-  DoLog(DupeString('-', 50));
-
   // It is more KISS to create and use one instance for one job
-  var documenterScripting := TKMDocumenterScripting.Create(fParsingGame, DoLog);
+  var documenterScripting := TKMDocumenterScripting.Create(fParsingGame, HandleLog);
   documenterScripting.GenerateCode(fDocumenterPaths.Scripting);
   documenterScripting.Free;
 end;
@@ -178,12 +212,8 @@ end;
 
 procedure TfmScriptingParser.btnGenerateWikiClick(Sender: TObject);
 begin
-  meLog.Clear;
-  DoLog('Generating wiki for ' + GAME_INFO[fParsingGame].Name + ':');
-  DoLog(DupeString('-', 50));
-
   // It is more KISS to create and use one instance for one job
-  var documenterScripting := TKMDocumenterScripting.Create(fParsingGame, DoLog);
+  var documenterScripting := TKMDocumenterScripting.Create(fParsingGame, HandleLog);
   documenterScripting.GenerateWiki(fDocumenterPaths.Scripting);
   documenterScripting.Free;
 end;
@@ -194,7 +224,7 @@ begin
   meLog.Clear;
 
   // It is more KISS to create and use an instance for the job
-  var documenterScripting := TKMDocumenterScripting.Create(fParsingGame, DoLog);
+  var documenterScripting := TKMDocumenterScripting.Create(fParsingGame, HandleLog);
   documenterScripting.GenerateXML(fDocumenterPaths.Scripting);
   documenterScripting.Free;
 end;
@@ -205,7 +235,7 @@ begin
   meLog.Clear;
 
   // It is more KISS to create and use an instance for the job
-  var documenterModding := TKMDocumenterModding.Create(fParsingGame, DoLog);
+  var documenterModding := TKMDocumenterModding.Create(fParsingGame, HandleLog);
   documenterModding.GenerateWiki(fDocumenterPaths.Modding);
   documenterModding.Free;
 end;
